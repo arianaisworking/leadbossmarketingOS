@@ -494,7 +494,7 @@ button,input,textarea,select{font:inherit}a,button,.tab-btn,.btn,.asset-card-hea
           </div>
           <div class="row3">
             <div><label>Company Name</label><input id="brandCompany" placeholder="The Lead Boss"></div>
-            <div><label>Contact Email</label><input id="brandEmail" placeholder="ariana@theleadboss.com"></div>
+            <div><label>Contact Email</label><input id="brandEmail" placeholder="office@theleadboss.com"></div>
             <div><label>Core Message</label><input id="brandCore" placeholder="Your agents sell. We deliver opportunities."></div>
           </div>
           <label>Offer</label><textarea id="brandOffer" style="min-height:72px" placeholder="What you sell — live transfers, lead gen, agency growth consulting..."></textarea>
@@ -1158,7 +1158,7 @@ button,input,textarea,select{font:inherit}a,button,.tab-btn,.btn,.asset-card-hea
 
 <script>
 const LS='tlb_marketing_os_v2';
-const defaultData={calendar:[],research:[],packs:[],stories:[],directory:[],mission:{},pipelineLeads:[],pipelineClients:[],clients:[],efProspects:[],dbAgents:[],settings:{supabaseUrl:'https://zjabbqdbguufkndqwjru.supabase.co',supabaseAnonKey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqYWJicWRiZ3V1ZmtuZHF3anJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0OTA1NDgsImV4cCI6MjA5NjA2NjU0OH0.yexouM-hc1ZamPsl0fTBbXUhjFGB79n54kJMTck1QrE',functionName:'generate-content',cloudSync:true,workerUrl:'https://leadbossai.arianaisworking.workers.dev'},focusTasks:[{text:'1 hour comment marketing: Facebook, LinkedIn, Reddit',done:false},{text:'Keep content focused on agency owners, not consumers',done:false},{text:'Save strong questions/objections into Story Bank',done:false}],brand:{company:'The Lead Boss',email:'ariana@theleadboss.com',core:'Your agents sell. We deliver opportunities.',offer:'Premium Medicare live transfers, lead generation support, agency growth consulting, pilot programs, and scalable daily volume for agencies that need consistent conversations.',icp:'Medicare agencies, FMOs, IMOs, insurance organizations, and call centers with multiple licensed agents, active lead budgets, and capacity for 50–120+ live transfers per day.',tone:'Bright, premium, confident, helpful, agency-focused, compliant, clear, growth-minded, not spammy, not desperate.',avoid:'Avoid: cheap leads, guaranteed sales, unrealistic claims, aggressive compliance claims, spam language, copying competitor wording, pretending to be a customer if that is not true. For Reddit/Facebook, be transparent and useful; mention The Lead Boss softly only where natural.'}};
+const defaultData={calendar:[],research:[],packs:[],stories:[],directory:[],mission:{},pipelineLeads:[],pipelineClients:[],clients:[],efProspects:[],dbAgents:[],settings:{supabaseUrl:'https://zjabbqdbguufkndqwjru.supabase.co',supabaseAnonKey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqYWJicWRiZ3V1ZmtuZHF3anJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0OTA1NDgsImV4cCI6MjA5NjA2NjU0OH0.yexouM-hc1ZamPsl0fTBbXUhjFGB79n54kJMTck1QrE',functionName:'generate-content',cloudSync:true,workerUrl:'https://leadbossai.arianaisworking.workers.dev'},focusTasks:[{text:'1 hour comment marketing: Facebook, LinkedIn, Reddit',done:false},{text:'Keep content focused on agency owners, not consumers',done:false},{text:'Save strong questions/objections into Story Bank',done:false}],brand:{company:'The Lead Boss',email:'office@theleadboss.com',core:'Your agents sell. We deliver opportunities.',offer:'Premium Medicare live transfers, lead generation support, agency growth consulting, pilot programs, and scalable daily volume for agencies that need consistent conversations.',icp:'Medicare agencies, FMOs, IMOs, insurance organizations, and call centers with multiple licensed agents, active lead budgets, and capacity for 50–120+ live transfers per day.',tone:'Bright, premium, confident, helpful, agency-focused, compliant, clear, growth-minded, not spammy, not desperate.',avoid:'Avoid: cheap leads, guaranteed sales, unrealistic claims, aggressive compliance claims, spam language, copying competitor wording, pretending to be a customer if that is not true. For Reddit/Facebook, be transparent and useful; mention The Lead Boss softly only where natural.'}};
 let data=load();let calendar;
 let uploadCache={source:[],story:[],comment:[]};
 function load(){try{return {...defaultData,...JSON.parse(localStorage.getItem(LS)||'{}')}}catch(e){return defaultData}}
@@ -1462,8 +1462,8 @@ function cloudPayload(){
     // Shared settings (non-sensitive: worker URL, resend sender info)
     sharedSettings:{
       workerUrl:s.workerUrl||'',
-      resendFromName:s.resendFromName||'Ariana Hernandez',
-      resendFromEmail:s.resendFromEmail||'ariana@theleadboss.com'
+      resendFromName:s.resendFromName||'The Lead Boss Team',
+      resendFromEmail:s.resendFromEmail||'office@theleadboss.com'
     },
     updatedAt:new Date().toISOString()
   };
@@ -3228,19 +3228,19 @@ function efPushPipeline(){
 
 
 // === EMAIL FUNNEL SETTINGS ===
-function efGetSettings(){return {fromName:"Ariana Hernandez",fromEmail:"forms@theleadboss.info"};}
-function efSaveSettings(){var s={key:document.getElementById("efResendKey")?.value||"",fromName:document.getElementById("efFromName")?.value||"Ariana Hernandez",fromEmail:document.getElementById("efFromEmail")?.value||"ariana@theleadboss.com"};localStorage.setItem("tlb_ef_settings",JSON.stringify(s));var sum=document.getElementById("efSettingsSummary");if(sum)sum.textContent=s.key?"Configured — sending from "+s.fromEmail:"Click to add Resend API key";
+function efGetSettings(){return {fromName:"The Lead Boss Team",fromEmail:"forms@theleadboss.info"};}
+function efSaveSettings(){var s={key:document.getElementById("efResendKey")?.value||"",fromName:document.getElementById("efFromName")?.value||"The Lead Boss Team",fromEmail:document.getElementById("efFromEmail")?.value||"office@theleadboss.com"};localStorage.setItem("tlb_ef_settings",JSON.stringify(s));var sum=document.getElementById("efSettingsSummary");if(sum)sum.textContent=s.key?"Configured — sending from "+s.fromEmail:"Click to add Resend API key";
   // Also persist to data.settings for cloud sync
   data.settings=data.settings||{};data.settings.resendKey=s.key;data.settings.resendFromName=s.fromName;data.settings.resendFromEmail=s.fromEmail;save();}
 function efLoadSettings(){
   // Merge from data.settings (cloud) into localStorage
   var ds=data.settings||{};
-  if(ds.resendKey){var ls=efGetSettings();if(!ls.key&&ds.resendKey){ls.key=ds.resendKey;ls.fromName=ds.resendFromName||"Ariana Hernandez";ls.fromEmail=ds.resendFromEmail||"ariana@theleadboss.com";localStorage.setItem("tlb_ef_settings",JSON.stringify(ls));}}
+  if(ds.resendKey){var ls=efGetSettings();if(!ls.key&&ds.resendKey){ls.key=ds.resendKey;ls.fromName=ds.resendFromName||"The Lead Boss Team";ls.fromEmail=ds.resendFromEmail||"office@theleadboss.com";localStorage.setItem("tlb_ef_settings",JSON.stringify(ls));}}
   var s=efGetSettings();
   var k=document.getElementById("efResendKey");if(k)k.value=s.key||"";
-  var n=document.getElementById("efFromName");if(n)n.value=s.fromName||"Ariana Hernandez";
-  var e=document.getElementById("efFromEmail");if(e)e.value=s.fromEmail||"ariana@theleadboss.com";
-  var sum=document.getElementById("efSettingsSummary");if(sum)sum.textContent=s.key?"Configured — from "+(s.fromEmail||"ariana@theleadboss.com"):"Click to add Resend API key";}
+  var n=document.getElementById("efFromName");if(n)n.value=s.fromName||"The Lead Boss Team";
+  var e=document.getElementById("efFromEmail");if(e)e.value=s.fromEmail||"office@theleadboss.com";
+  var sum=document.getElementById("efSettingsSummary");if(sum)sum.textContent=s.key?"Configured — from "+(s.fromEmail||"office@theleadboss.com"):"Click to add Resend API key";}
 
 // === EMAIL TEMPLATES ===
 var EF_TEMPLATES=[
@@ -3254,7 +3254,7 @@ var EF_TEMPLATES=[
      h+='<tr><td style="padding:34px"><div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:22px;margin-bottom:22px"><h2 style="margin:0 0 10px;color:#0F172A;font-size:20px">The 15-Second Version</h2><p style="margin:0;color:#334155;line-height:2;font-size:14px">&#10003; Qualified Live Transfers Starting At <strong>$45</strong><br>&#10003; Final Expense &amp; Medicare Opportunities<br>&#10003; Consumer-Initiated Inbound Prospects<br>&#10003; Real-Time Call Routing<br>&#10003; Meta Advertising &amp; Lead Generation Systems</p></div>';
      h+='<p style="color:#475569;line-height:1.9;font-size:15px">You\'re not alone if you\'ve said: <em>"We have great agents but we need more people to talk to."</em> Most agencies spend thousands monthly on leads only to discover they were shared, old, or never answer.</p>';
      h+='<div style="text-align:center;margin-top:28px"><a href="https://theleadboss.info" style="display:inline-block;background:#2563EB;color:#fff;text-decoration:none;padding:14px 26px;border-radius:12px;font-weight:800;font-size:14px">Schedule a Strategy Session &rarr;</a></div>';
-     h+='<div style="border-top:1px solid #E5E7EB;margin-top:28px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8">Warmly,<br><br><strong>Ariana Hernandez</strong><br>Founder | The Lead Boss<br>Marketing. Automation. Live Transfers. Growth.</div>';
+     h+='<div style="border-top:1px solid #E5E7EB;margin-top:28px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8">Warmly,<br><br><strong>The Lead Boss Team</strong><br>office@theleadboss.com<br>Marketing. Automation. Live Transfers. Growth.</div>';
      h+='<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin-top:18px;font-size:13px;color:#475569"><strong>P.S.</strong> If you were expecting a "10X your agency by Tuesday" email — I\'m sorry to disappoint. We prefer real conversations and long-term growth.</div>';
      h+='</td></tr><tr><td style="padding:24px 34px;background:#F8FAFC;text-align:center;color:#64748B;font-size:13px"><strong style="color:#2563EB">THE LEAD BOSS</strong> &bull; <a href="https://theleadboss.info" style="color:#2563EB;text-decoration:none">TheLeadBoss.info</a></td></tr></table></td></tr></table></body></html>';
      return h;
@@ -3271,7 +3271,7 @@ var EF_TEMPLATES=[
      h+='<tr><td style="padding:34px"><div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:22px;margin-bottom:22px"><h2 style="margin:0 0 10px;color:#0F172A;font-size:20px">What We\'ll Cover</h2><p style="margin:0;color:#334155;line-height:2;font-size:14px">&#10003; Your current lead generation process<br>&#10003; What\'s working and what feels inconsistent<br>&#10003; Your growth goals for Final Expense and/or Medicare<br>&#10003; Whether The Lead Boss is the right fit</p></div>';
      h+='<div style="background:#fff;border-left:4px solid #2563EB;padding:16px;border-radius:10px;margin:20px 0"><p style="font-family:Georgia,serif;font-size:18px;line-height:1.5;color:#0F172A;margin:0">"Our goal is to help you leave the conversation clearer than when you came in."</p></div>';
      h+='<p style="color:#475569;line-height:1.9;font-size:15px">No hard pitch, no pressure, no obligation. Just a real conversation.</p>';
-     h+='<div style="border-top:1px solid #E5E7EB;margin-top:26px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8"><strong>Ariana Hernandez</strong><br>Founder | The Lead Boss<br><a href="mailto:ariana@theleadboss.com" style="color:#2563EB">ariana@theleadboss.com</a></div>';
+     h+='<div style="border-top:1px solid #E5E7EB;margin-top:26px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8"><strong>The Lead Boss Team</strong><br>office@theleadboss.com<br><a href="mailto:office@theleadboss.com" style="color:#2563EB">office@theleadboss.com</a></div>';
      h+='<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin-top:18px;font-size:13px;color:#475569"><strong>P.S.</strong> No need to prepare anything. Showing up as yourself is enough. &#128578;</div>';
      h+='</td></tr><tr><td style="padding:24px 34px;background:#F8FAFC;text-align:center;color:#64748B;font-size:13px"><strong style="color:#2563EB">THE LEAD BOSS</strong> &bull; <a href="https://theleadboss.info" style="color:#2563EB;text-decoration:none">TheLeadBoss.info</a></td></tr></table></td></tr></table></body></html>';
      return h;
@@ -3288,8 +3288,8 @@ var EF_TEMPLATES=[
      h+='<tr><td style="padding:34px"><div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:22px;margin-bottom:22px"><h2 style="margin:0 0 10px;color:#0F172A;font-size:20px">What We Discussed</h2><p style="margin:0;color:#334155;line-height:2;font-size:14px">&#10003; Your current lead generation process<br>&#10003; What\'s working well today<br>&#10003; Areas where consistency could improve<br>&#10003; Growth opportunities in Final Expense and/or Medicare<br>&#10003; Possible next steps</p></div>';
      h+='<div style="background:#fff;border-left:4px solid #2563EB;padding:16px;border-radius:10px;margin:20px 0"><p style="font-family:Georgia,serif;font-size:18px;line-height:1.5;color:#0F172A;margin:0">"Help agencies make informed decisions that support sustainable growth."</p></div>';
      h+='<p style="color:#475569;line-height:1.9;font-size:15px">No pressure from our side. Our goal is to be helpful and honest about whether we\'re the right fit. Running an agency isn\'t easy. We\'re rooting for your success regardless.</p>';
-     h+='<div style="text-align:center;margin-top:26px"><a href="mailto:ariana@theleadboss.com" style="display:inline-block;background:#2563EB;color:#fff;text-decoration:none;padding:13px 24px;border-radius:12px;font-weight:800;font-size:14px">Reply With Questions &rarr;</a></div>';
-     h+='<div style="border-top:1px solid #E5E7EB;margin-top:26px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8">Warmly,<br><br><strong>Ariana Hernandez</strong><br>Founder | The Lead Boss</div>';
+     h+='<div style="text-align:center;margin-top:26px"><a href="mailto:office@theleadboss.com" style="display:inline-block;background:#2563EB;color:#fff;text-decoration:none;padding:13px 24px;border-radius:12px;font-weight:800;font-size:14px">Reply With Questions &rarr;</a></div>';
+     h+='<div style="border-top:1px solid #E5E7EB;margin-top:26px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8">Warmly,<br><br><strong>The Lead Boss Team</strong><br>office@theleadboss.com</div>';
      h+='<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin-top:18px;font-size:13px;color:#475569"><strong>P.S.</strong> If a question comes up tomorrow, next week, or three months from now — don\'t hesitate. Always happy to help.</div>';
      h+='</td></tr><tr><td style="padding:24px 34px;background:#F8FAFC;text-align:center;color:#64748B;font-size:13px"><strong style="color:#2563EB">THE LEAD BOSS</strong> &bull; <a href="https://theleadboss.info" style="color:#2563EB;text-decoration:none">TheLeadBoss.info</a></td></tr></table></td></tr></table></body></html>';
      return h;
@@ -3303,11 +3303,11 @@ var EF_TEMPLATES=[
      h+='<tr><td style="padding:22px 34px;border-bottom:1px solid #E5E7EB"><strong style="font-size:16px;letter-spacing:2px;color:#2563EB">THE LEAD BOSS</strong></td></tr>';
      if(note)h+='<tr><td style="padding:22px 34px 0;font-size:15px;line-height:1.7;color:#334155;border-bottom:1px dashed #E5E7EB">'+note.replace(/\n/g,'<br>')+'</td></tr>';
      h+='<tr><td style="padding:44px 34px;background:#EEF5FF"><div style="display:inline-block;padding:6px 12px;border:1px solid #BFD5FF;border-radius:999px;color:#2563EB;font-size:11px;font-weight:800;background:#fff;margin-bottom:16px">THANK YOU FOR YOUR INTEREST</div><h1 style="font-family:Georgia,serif;font-size:40px;line-height:1.1;color:#0F172A;margin:0 0 12px;font-weight:500">Let\'s build your custom growth plan, '+name+'.</h1><p style="font-size:18px;line-height:1.6;color:#475569;margin:0">Helping insurance agencies grow through better marketing, better systems, and better conversations with qualified prospects.</p></td></tr>';
-     h+='<tr><td style="padding:34px"><p style="color:#475569;line-height:1.9;font-size:15px;margin:0 0 14px">Hi '+name+',</p><p style="color:#475569;line-height:1.9;font-size:15px;margin:0 0 14px">I\'m Ariana Hernandez, founder of The Lead Boss.</p><p style="color:#475569;line-height:1.9;font-size:15px;margin:0 0 14px">Before building this company, I watched agency owners — and people close to my own family — spend thousands on leads that never should have been sold in the first place. After seeing it happen repeatedly, I decided to build something different.</p><p style="color:#475569;line-height:1.9;font-size:15px;margin:0 0 22px">The Lead Boss exists because I wanted agencies to have a partner they could actually trust.</p>';
+     h+='<tr><td style="padding:34px"><p style="color:#475569;line-height:1.9;font-size:15px;margin:0 0 14px">Hi '+name+',</p><p style="color:#475569;line-height:1.9;font-size:15px;margin:0 0 14px">I\'m The Lead Boss Team, founder of The Lead Boss.</p><p style="color:#475569;line-height:1.9;font-size:15px;margin:0 0 14px">Before building this company, I watched agency owners — and people close to my own family — spend thousands on leads that never should have been sold in the first place. After seeing it happen repeatedly, I decided to build something different.</p><p style="color:#475569;line-height:1.9;font-size:15px;margin:0 0 22px">The Lead Boss exists because I wanted agencies to have a partner they could actually trust.</p>';
      h+='<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:22px;margin-bottom:22px"><h2 style="margin:0 0 10px;color:#0F172A;font-size:20px">The Quick Version</h2><p style="margin:0;color:#334155;line-height:2;font-size:14px">&#10003; Qualified Live Transfers Starting At <strong>$45</strong><br>&#10003; Final Expense &amp; Medicare Opportunities<br>&#10003; Consumer-Initiated Inbound Prospects<br>&#10003; Real-Time Call Routing<br>&#10003; Meta Advertising &amp; Lead Generation Systems</p></div>';
      h+='<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:24px;text-align:center;margin-bottom:22px"><p style="margin:0 0 6px;color:#475569;font-size:14px">Most campaigns begin at:</p><div style="font-size:44px;font-weight:900;color:#2563EB;line-height:1">$45</div><div style="font-size:17px;font-weight:700;color:#0F172A;margin:6px 0 8px">Per Qualified Transfer</div><p style="color:#64748B;font-size:13px;margin:0">Customized based on agency size, markets, and goals.</p></div>';
      h+='<div style="text-align:center"><a href="https://theleadboss.info" style="display:inline-block;background:#2563EB;color:#fff;text-decoration:none;padding:14px 26px;border-radius:12px;font-weight:800;font-size:14px">Schedule My Strategy Session &rarr;</a></div>';
-     h+='<div style="border-top:1px solid #E5E7EB;margin-top:26px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8"><strong>Ariana Hernandez</strong><br>Founder | The Lead Boss</div>';
+     h+='<div style="border-top:1px solid #E5E7EB;margin-top:26px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8"><strong>The Lead Boss Team</strong><br>office@theleadboss.com</div>';
      h+='</td></tr><tr><td style="padding:24px 34px;background:#F8FAFC;text-align:center;color:#64748B;font-size:13px"><strong style="color:#2563EB">THE LEAD BOSS</strong> &bull; <a href="https://theleadboss.info" style="color:#2563EB;text-decoration:none">TheLeadBoss.info</a></td></tr></table></td></tr></table></body></html>';
      return h;
    }
@@ -3322,8 +3322,8 @@ var EF_TEMPLATES=[
      h+='<tr><td style="padding:44px 34px;background:#EEF5FF"><div style="display:inline-block;padding:6px 12px;border:1px solid #BFD5FF;border-radius:999px;color:#2563EB;font-size:11px;font-weight:800;background:#fff;margin-bottom:16px">WELCOME TO THE LEAD BOSS</div><h1 style="font-family:Georgia,serif;font-size:40px;line-height:1.1;color:#0F172A;margin:0 0 12px;font-weight:500">We\'re so excited to get started, '+name+'.</h1><p style="font-size:18px;line-height:1.6;color:#475569;margin:0">Welcome aboard. We\'re honored to support your agency and build a system around your goals.</p></td></tr>';
      h+='<tr><td style="padding:34px"><div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:22px;margin-bottom:22px"><h2 style="margin:0 0 10px;color:#0F172A;font-size:20px">What Happens Next</h2><p style="margin:0;color:#334155;line-height:2;font-size:14px">&#10003; We confirm your campaign goals and target markets<br>&#10003; We review your preferred volume and schedule<br>&#10003; We confirm Final Expense and/or Medicare focus<br>&#10003; We collect CRM and routing details<br>&#10003; We align on reporting, communication, and expectations<br>&#10003; We prepare your campaign for launch</p></div>';
      h+='<div style="background:#fff;border-left:4px solid #2563EB;padding:16px;border-radius:10px;margin:20px 0"><p style="font-family:Georgia,serif;font-size:18px;line-height:1.5;color:#0F172A;margin:0">"Our job is to help your team receive better opportunities with a clearer process behind them."</p></div>';
-     h+='<div style="text-align:center;margin-top:26px"><a href="mailto:ariana@theleadboss.com" style="display:inline-block;background:#2563EB;color:#fff;text-decoration:none;padding:13px 24px;border-radius:12px;font-weight:800;font-size:14px">Reply With Setup Details &rarr;</a></div>';
-     h+='<div style="border-top:1px solid #E5E7EB;margin-top:26px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8">Warmly,<br><br><strong>Ariana Hernandez</strong><br>Founder | The Lead Boss<br>Marketing. Automation. Live Transfers. Growth.</div>';
+     h+='<div style="text-align:center;margin-top:26px"><a href="mailto:office@theleadboss.com" style="display:inline-block;background:#2563EB;color:#fff;text-decoration:none;padding:13px 24px;border-radius:12px;font-weight:800;font-size:14px">Reply With Setup Details &rarr;</a></div>';
+     h+='<div style="border-top:1px solid #E5E7EB;margin-top:26px;padding-top:20px;font-size:14px;color:#475569;line-height:1.8">Warmly,<br><br><strong>The Lead Boss Team</strong><br>office@theleadboss.com<br>Marketing. Automation. Live Transfers. Growth.</div>';
      h+='<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin-top:18px;font-size:13px;color:#475569"><strong>P.S.</strong> Good onboarding prevents confusion later. We want everyone aligned before momentum starts building.</div>';
      h+='</td></tr><tr><td style="padding:24px 34px;background:#F8FAFC;text-align:center;color:#64748B;font-size:13px"><strong style="color:#2563EB">THE LEAD BOSS</strong> &bull; <a href="https://theleadboss.info" style="color:#2563EB;text-decoration:none">TheLeadBoss.info</a></td></tr></table></td></tr></table></body></html>';
      return h;
@@ -3394,17 +3394,17 @@ async function efSendEmail(){
   btn.textContent='Sending...';btn.disabled=true;res.textContent='';res.style.color='var(--muted)';
   var html=efCurrentTemplate.buildHtml(p,note);
   try{
-    var resp=await fetch(data.settings.workerUrl||'https://leadbossai.arianaisworking.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'send_email',from:(s.fromName||'Ariana Hernandez')+' <'+(s.fromEmail||'forms@theleadboss.info')+'>',reply_to:'ariana@theleadboss.com',to:[to],subject:subject,html:html})});
+    var resp=await fetch(data.settings.workerUrl||'https://leadbossai.arianaisworking.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'send_email',from:(s.fromName||'The Lead Boss Team')+' <'+(s.fromEmail||'forms@theleadboss.info')+'>',reply_to:'office@theleadboss.com',to:[to],subject:subject,html:html})});
     var d=await resp.json();
     if(resp.ok&&d.success){
       var arr=efProspects();var lp=arr.find(function(x){return x.id===p.id;});
       if(lp){lp.touches=lp.touches||[];lp.touches.push({ch:'Email',note:efCurrentTemplate.label+' email sent',date:new Date().toLocaleDateString()});lp.drip=lp.drip||{};lp.drip[efCurrentTemplate.id]='done';}
       efSet(arr);efRenderDripModal(efProspects().find(function(x){return x.id===p.id;})||p);efRender();
-      btn.textContent='Send from ariana@theleadboss.com';btn.disabled=false;
+      btn.textContent='Send from office@theleadboss.com';btn.disabled=false;
       res.style.color='var(--success)';res.textContent='Sent successfully!';
       var ss=document.getElementById("efSendStatus");if(ss){ss.style.display='inline';setTimeout(function(){ss.style.display='none';},4000);}
     } else {throw new Error((d.error&&(d.error.message||JSON.stringify(d.error)))||'Send failed ('+resp.status+')');}
-  }catch(e){btn.textContent='Send from ariana@theleadboss.com';btn.disabled=false;res.style.color='var(--danger)';res.textContent='Error: '+e.message;}
+  }catch(e){btn.textContent='Send from office@theleadboss.com';btn.disabled=false;res.style.color='var(--danger)';res.textContent='Error: '+e.message;}
 }
 async function efGeneratePlan(){
   var id=document.getElementById("efModalId")?.value;
@@ -3415,11 +3415,11 @@ async function efGeneratePlan(){
   var notes=document.getElementById("efPlanNotes")?.value||'';
   var out=document.getElementById("efPlanOutput");
   if(out){out.innerHTML='<span style="color:var(--muted)">Generating...</span>';}
-  var prompt='You are a growth strategist for The Lead Boss (Dallas TX) run by Ariana Hernandez. Live transfer leads for Medicare/FE + Meta ad management.\n\n'
+  var prompt='You are a growth strategist for The Lead Boss (Dallas TX) run by The Lead Boss Team. Live transfer leads for Medicare/FE + Meta ad management.\n\n'
   +'Create a custom strategy plan for: '+escapeHtml((p.first||'')+' '+(p.last||'')+' | '+(p.company||'Unknown')+(p.state?' | '+p.state:''))
   +'\nService interest: '+escapeHtml(p.service||service)+'\nPain point: '+escapeHtml(pain)+'\nVolume/budget goal: '+escapeHtml(volume)
   +'\nRecommend: '+escapeHtml(service)+'\nMeeting notes: '+escapeHtml(notes||'None')
-  +'\n\nWrite their custom growth plan:\n\n---\n## Custom Growth Plan for '+(p.first||'[Name]')+'\n*Prepared by Ariana Hernandez | The Lead Boss*\n\n'
+  +'\n\nWrite their custom growth plan:\n\n---\n## Custom Growth Plan for '+(p.first||'[Name]')+'\n*Prepared by The Lead Boss Team | The Lead Boss*\n\n'
   +'### Where You Are Now\n[2 sentences reflecting their situation]\n\n### What\'s Getting In The Way\n[Their specific pain]\n\n'
   +'### The Recommendation\n[Specific service with rationale]\n\n### 30-Day Launch Plan\n[3-4 numbered steps]\n\n'
   +'### What Success Looks Like at 90 Days\n[Realistic outcomes]\n\n### Investment\n[Pricing overview]\n\n### Next Step\n[One clear CTA]\n---\n\nTone: Direct, warm, personal. Under 500 words.';
@@ -3493,17 +3493,17 @@ async function plSendDripEmail(){
   try{
     var resp=await fetch(data.settings.workerUrl||'https://leadbossai.arianaisworking.workers.dev',{method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({type:'send_email',from:(s.fromName||'Ariana Hernandez')+' <'+(s.fromEmail||'forms@theleadboss.info')+'>',reply_to:'ariana@theleadboss.com',
+      body:JSON.stringify({type:'send_email',from:(s.fromName||'The Lead Boss Team')+' <'+(s.fromEmail||'forms@theleadboss.info')+'>',reply_to:'office@theleadboss.com',
         to:[l.email],subject:customSubject||tpl.subject,html:html})});
     var d=await resp.json();
     if(resp.ok&&d.success){
       plMarkDripSent(leadId,stepId);
       res.style.color='var(--success)';res.textContent='✓ Sent to '+l.email+'!';
-      btn.textContent='馓 Send from ariana@theleadboss.com';btn.disabled=false;
+      btn.textContent='馓 Send from office@theleadboss.com';btn.disabled=false;
     } else {throw new Error((d.error&&(d.error.message||JSON.stringify(d.error)))||'Send failed');}
   }catch(e){
     res.style.color='var(--danger)';res.textContent='Error: '+e.message;
-    btn.textContent='馓 Send from ariana@theleadboss.com';btn.disabled=false;
+    btn.textContent='馓 Send from office@theleadboss.com';btn.disabled=false;
   }
 }
 function plCopyDripHtml(){
@@ -3603,7 +3603,7 @@ function plExpandCompose(leadId,stepId){
     +'<textarea id="plDripPersonalNote" rows="3" style="margin:0 0 10px;font-size:13px" placeholder="Hi '+firstName+', wanted to personally reach out about your agency..."></textarea>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
     +'<button class="btn secondary small" onclick="plPreviewDripEmail()" style="flex:1">&#128065; Preview</button>'
-    +'<button class="btn blush" id="plDripSendBtn" onclick="plSendDripEmail()" style="flex:2">✉ Send from ariana@theleadboss.com</button>'
+    +'<button class="btn blush" id="plDripSendBtn" onclick="plSendDripEmail()" style="flex:2">✉ Send from office@theleadboss.com</button>'
     +'<button class="btn secondary small" onclick="plCopyDripHtml()">&#128203; Copy</button>'
     +'</div>'
     +'<div id="plDripSendResult" style="font-size:11px;font-weight:700;margin-top:6px;min-height:16px"></div>';
@@ -3677,7 +3677,7 @@ async function clSendNurtureEmail(client,type,note,html){
     var subject=type.replace(/[^\w\s]/g,'').trim()+' from The Lead Boss';
     var resp=await fetch(data.settings.workerUrl||'https://leadbossai.arianaisworking.workers.dev',{method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({type:'send_email',from:(s.fromName||'Ariana Hernandez')+' <'+(s.fromEmail||'forms@theleadboss.info')+'>',reply_to:'ariana@theleadboss.com',
+      body:JSON.stringify({type:'send_email',from:(s.fromName||'The Lead Boss Team')+' <'+(s.fromEmail||'forms@theleadboss.info')+'>',reply_to:'office@theleadboss.com',
         to:[client.email],subject:subject,html:html})});
     var d=await resp.json();
     if(resp.ok&&d.success){alert('Email sent to '+client.email+'!');}
@@ -3799,7 +3799,7 @@ function buildLeadBossEmail(opts){
     +'</div>'
     +'</td></tr>'
     +'<tr><td style="padding:24px 36px;border-top:1px solid #E5E7EB">'
-    +'<p style="font-size:14px;color:#475569;line-height:1.8;margin:0 0 14px">Warmly,<br><br><strong style="color:#0F172A">'+escapeHtml(opts.senderName||'Ariana Hernandez')+'</strong><br>Founder | The Lead Boss<br><a href="mailto:ariana@theleadboss.com" style="color:#c65f7e;text-decoration:none">ariana@theleadboss.com</a></p>'
+    +'<p style="font-size:14px;color:#475569;line-height:1.8;margin:0 0 14px">Warmly,<br><br><strong style="color:#0F172A">'+escapeHtml(opts.senderName||'The Lead Boss Team')+'</strong><br>Founder | The Lead Boss<br><a href="mailto:office@theleadboss.com" style="color:#c65f7e;text-decoration:none">office@theleadboss.com</a></p>'
     +(opts.psText?'<div style="background:#FFF8FB;border:1px solid #FFD6E7;border-radius:12px;padding:14px 16px;font-size:13px;color:#64748B"><strong style="color:#c65f7e">P.S.</strong> '+escapeHtml(opts.psText)+'</div>':'')
     +'</td></tr>'
     +'<tr><td style="padding:20px 36px;background:#F8FAFC;text-align:center;border-top:1px solid #E5E7EB">'
@@ -3870,8 +3870,8 @@ async function plGenerateEmail(){
   var bodyEl=document.getElementById('plAIEmailBody');
   if(btn){btn.textContent='Generating...';btn.disabled=true;}
   if(bodyEl)bodyEl.value='Writing your email...';
-  var prompt='You are Ariana Hernandez, founder of The Lead Boss.\n\n'
-    +'Write a sales email. Return ONLY the plain email body text (no HTML, no markdown). Sign as Ariana.\n\n'
+  var prompt='You are The Lead Boss Team, founder of The Lead Boss.\n\n'
+    +'Write a sales email. Return ONLY the plain email body text (no HTML, no markdown). Sign as The Lead Boss Team.\n\n'
     +'PROSPECT: '+(l.name||'Unknown')+' | '+(l.type||'Medicare')+' | Stage: '+(l.stage||'')+'\n'
     +'DRIP STEP: '+stageCtx+'\n'
     +(convoNotes?'NOTES: '+convoNotes+'\n':'')
@@ -3905,8 +3905,8 @@ function plLivePreview(){
     headline:document.getElementById('plAISubject')?.value||'A note from The Lead Boss',
     subtext:'',personalNote:null,
     body:body?'<div style="font-size:15px;line-height:1.9;color:#475569;white-space:pre-line">'+escapeHtml(body)+'</div>':'<div style="font-size:14px;color:#94A3B8;font-style:italic;text-align:center;padding:40px 0">Preview appears here as you type...</div>',
-    ctaText:'Reply to Ariana \u2192',ctaHref:'mailto:ariana@theleadboss.com',
-    psText:null,senderName:'Ariana Hernandez'
+    ctaText:'Reply to Our Team \u2192',ctaHref:'mailto:office@theleadboss.com',
+    psText:null,senderName:'The Lead Boss Team'
   });
   var doc=frame.contentDocument||frame.contentWindow.document;
   doc.open();doc.write(html);doc.close();
@@ -3954,8 +3954,8 @@ function plAIPreview(){
     headline:document.getElementById('plAISubject')?.value||'A note from The Lead Boss',
     subtext:'',personalNote:null,
     body:'<div style="font-size:15px;line-height:1.9;color:#475569;white-space:pre-line">'+escapeHtml(body)+'</div>',
-    ctaText:'Reply to Ariana \u2192',ctaHref:'mailto:ariana@theleadboss.com',
-    psText:null,senderName:'Ariana Hernandez'
+    ctaText:'Reply to Our Team \u2192',ctaHref:'mailto:office@theleadboss.com',
+    psText:null,senderName:'The Lead Boss Team'
   });
   openEmailPreview(html,(step?step.label:'Email')+(l?' \u2192 '+escapeHtml(l.name):''),function(){plAISend();});
 }
@@ -3975,13 +3975,13 @@ async function plAISend(){
     stagePill:null,
     headline:subject,subtext:'',personalNote:null,
     body:'<div style="font-size:15px;line-height:1.9;color:#475569;white-space:pre-line">'+escapeHtml(body)+'</div>',
-    ctaText:'Reply to Ariana \u2192',ctaHref:'mailto:ariana@theleadboss.com',
-    psText:null,senderName:'Ariana Hernandez'
+    ctaText:'Reply to Our Team \u2192',ctaHref:'mailto:office@theleadboss.com',
+    psText:null,senderName:'The Lead Boss Team'
   });
   try{
     var payload={
-      from:(s.fromName||'Ariana Hernandez')+' <'+(s.fromEmail||'ariana@theleadboss.info')+'>',
-      reply_to:'ariana@theleadboss.com',
+      from:(s.fromName||'The Lead Boss Team')+' <'+(s.fromEmail||'forms@theleadboss.info')+'>',
+      reply_to:'office@theleadboss.com',
       to:[to],subject:subject,html:html
     };
     if(_plAttachments.length)payload.attachments=_plAttachments.map(function(a){return {filename:a.name,content:a.data};});
@@ -3995,7 +3995,7 @@ async function plAISend(){
   }catch(e){
     if(res){res.style.color='var(--danger)';res.textContent='Error: '+e.message;}
   }
-  if(btn){btn.textContent='\u2709 Send from ariana@theleadboss.info';btn.disabled=false;}
+  if(btn){btn.textContent='\u2709 Send from forms@theleadboss.info';btn.disabled=false;}
 }
 
 function plAICopy(){
@@ -4048,11 +4048,11 @@ async function clGenerateNurtureEmail(){
   if(out)out.value='Generating...';
   if(btn){btn.textContent='Generating...';btn.disabled=true;}
   var firstName=(client.name||'').split(' ')[0]||'there';
-  var prompt='You are Ariana Hernandez, founder of The Lead Boss. Write a client nurture email body (plain text, no HTML, no markdown, no subject line). Under 200 words.\n'
+  var prompt='You are The Lead Boss Team, founder of The Lead Boss. Write a client nurture email body (plain text, no HTML, no markdown, no subject line). Under 200 words.\n'
     +'CLIENT: '+escapeHtml(client.name||'')+' | '+(client.type||'')+'\n'
     +'OCCASION: '+escapeHtml(occasion)+'\nTONE: '+escapeHtml(tone)+'\n'
     +(notes?'EXTRA: '+escapeHtml(notes)+'\n':'')
-    +'Address them as "'+firstName+'". Sign as Ariana Hernandez, Founder of The Lead Boss. Make it feel like a real personal note.';
+    +'Address them as "'+firstName+'". Sign as The Lead Boss Team, Founder of The Lead Boss. Make it feel like a real personal note.';
   try{
     var r=await fetch(data.settings.workerUrl||'https://leadbossai.arianaisworking.workers.dev',{
       method:'POST',headers:{'Content-Type':'application/json'},
@@ -4082,8 +4082,8 @@ function clBuildNurtureHtml(){
     subtext:'From the team at The Lead Boss.',
     personalNote:null,
     body:'<div style="font-size:15px;line-height:1.9;color:#475569;white-space:pre-line">'+escapeHtml(bodyText)+'</div>',
-    ctaText:'Reply to Ariana \u2192',ctaHref:'mailto:ariana@theleadboss.com',
-    psText:null,senderName:'Ariana Hernandez'
+    ctaText:'Reply to Our Team \u2192',ctaHref:'mailto:office@theleadboss.com',
+    psText:null,senderName:'The Lead Boss Team'
   });
 }
 
@@ -4101,7 +4101,7 @@ async function clSendNurtureEmailHtml(client,occasion,html){
   var s=efGetSettings();
   if(!client||!client.email){alert('No email address for this client.');return;}
   try{
-    var payload={from:(s.fromName||'Ariana Hernandez')+' <'+(s.fromEmail||'ariana@theleadboss.info')+'>',reply_to:'ariana@theleadboss.com',to:[client.email],subject:occasion+' from The Lead Boss',html:html};
+    var payload={from:(s.fromName||'The Lead Boss Team')+' <'+(s.fromEmail||'forms@theleadboss.info')+'>',reply_to:'office@theleadboss.com',to:[client.email],subject:occasion+' from The Lead Boss',html:html};
     if(_clAttachments.length)payload.attachments=_clAttachments.map(function(a){return {filename:a.name,content:a.data};});
     payload.type='send_email';
     var resp=await fetch(data.settings.workerUrl||'https://leadbossai.arianaisworking.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
